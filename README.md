@@ -4,21 +4,21 @@
 
 Kernel Tunables is a graphical read-only browser for the Linux runtime parameter namespace exposed through `/proc/sys`, with safety-aware acquisition, human-readable semantics and persistent-configuration evidence.
 
-Current release: **0.0.6**
+Current release: **0.0.7**
 
 Repository: <https://github.com/linspectacles/kernel-tunables>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/kernel-tunables.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/kernel-tunables.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/kernel-tunables.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/kernel-tunables.png"
       alt="Kernel Tunables screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Kernel Tunables is
+## Overview
 
 Kernel Tunables provides a direct view of `/proc/sys` without requiring users to remember `sysctl` command names. The runtime namespace is inventoried recursively and represented with canonical tunable names while preserving literal dots that belong to procfs path components.
 
@@ -49,7 +49,7 @@ For a selected tunable, Kernel Tunables can lazily look for matching persistent 
 
 `/etc/sysctl.conf` is handled separately rather than pretending it participates in the same `sysctl.d` precedence stream.
 
-## Data sources
+## Data sources and acquisition
 
 Primary runtime source:
 
@@ -66,11 +66,11 @@ Persistent configuration evidence can consult:
 
 Namespace provenance is derived from the current process’s namespace references.
 
-## Interface and export
+## Interface
 
 The applet uses a searchable/filterable inventory with Metadata Details. Options provides Appearance, Sources, Export and About. Export supports Plain Text, CSV, JSON and Markdown from the existing snapshot.
 
-## Read-only guarantees
+## Read-only and scope boundaries
 
 Kernel Tunables never writes `/proc/sys`, invokes a tunable-setting command, edits persistent configuration, applies profiles or resets kernel values.
 
@@ -94,6 +94,8 @@ The current source is directly runnable on Linux. Runtime requirements are delib
 - Linux with procfs and the `/proc/sys` runtime parameter namespace.
 
 A local virtual environment is a straightforward way to run the applet without installing its Python GUI dependency into the system Python environment:
+
+The standalone launcher imports the `linspectacles_kernel_tunables` package. If your extracted source folder has a different name (for example, `kernel-tunables-main` after downloading from GitHub), rename it to `linspectacles_kernel_tunables` first. Run the following commands from its parent directory:
 
 ```bash
 python3 -m venv .venv
@@ -123,23 +125,24 @@ The applet source is contained in:
 ```text
 linspectacles_kernel_tunables/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── kernel_tunables/
-    ├── applet.py
+    ├── __init__.py
     ├── _support.py
-    ├── tunables_data.py
+    ├── applet.py
     ├── icon.png
-    └── README.md
+    ├── README.md
+    └── tunables_data.py
 ```
 
 `applet.json` provides the LinSpectacles applet identity and entrypoint metadata, while `create_applet()` in `applet.py` provides the host-loadable widget factory. `standalone.py` launches the same applet as an independent window.
 
 ## Configuration
 
-UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. The exact persisted presentation fields depend on the applet, but are limited to UI/inspection presentation state such as view/filter choices, columns, sorting, splitter/layout state and Metadata Details where implemented.
+UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. Kernel Tunables saves namespace and state filters, column widths and visibility, sorting, splitter sizes, and Metadata Details visibility and layout.
 
 The applet does not use configuration persistence as a path to modify the inspected Linux subsystem.
 
@@ -155,6 +158,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/kernel-tunables>
 - Issues: <https://github.com/linspectacles/kernel-tunables/issues>
 

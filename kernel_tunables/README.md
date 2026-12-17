@@ -1,4 +1,4 @@
-# Kernel Tunables 0.0.6
+# Kernel Tunables 0.0.7
 
 A read-only LinSpectacles applet for browsing the Linux runtime kernel-parameter namespace exposed through `/proc/sys` without requiring users to remember `sysctl` names or commands.
 

@@ -6,7 +6,7 @@
 
 APPLET_ID = 'linspectacles-kernel-tunables'
 APPLET_NAME = 'Kernel Tunables'
-APPLET_VERSION = '0.0.6'
+APPLET_VERSION = '0.0.7'
 APPLET_AUTHOR = 'brunonlinespace'
 APPLET_EDITOR = 'brunonlinespace'
 APPLET_PUBLISHER = 'brunonlinespace'
